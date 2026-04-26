@@ -1,375 +1,243 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Paskanida</title>
-  <style>
-    body {
-      background-color: #FF0000;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paskanida | Pasukan Pengibar Bendera Skanida</title>
+    <style>
+        :root {
+            --primary: #d60000;
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
 
-    .logos {
-      font-size: 24px;
-      font-weight: bold;
-      color: #FFFFFF; /* White text */
-      text-decoration: none;
-      margin-right: auto; /* Align to the left */
-      padding: 10px 20px;
-    }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 65px;
-    }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
 
-    .logo {
-      width: 450px; 
-      height: auto; 
-    }
+        /* Navbar Modern */
+        nav {
+            background: rgba(214, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
 
-    .logo img {
-      width: 100%; 
-      height: 100%; 
-    }
+        .logos { font-size: 1.5rem; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: 2px; }
 
-    .header-text {
-      font-size: 40px;
-      color: white;
-      margin-top: 20px;
-    }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { color: var(--white); text-decoration: none; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { opacity: 0.7; }
 
-    .slogan {
-      font-size: 20px;
-      color: white;
-      margin-top: 0px;
-    }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(214, 0, 0, 0.8), rgba(214, 0, 0, 0.9)), url('hero-bg.jpg') center/cover;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5% 50px;
+            color: var(--white);
+        }
 
-    nav {
-      background-color: #FF0000;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; font-weight: 900; }
+        .hero-content p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9; }
 
-    nav .nav-container {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
+        /* Container Section */
+        section { padding: 80px 10%; }
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
 
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: flex-end;
-      gap: 20px;
-    }
+        h2.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: var(--dark); position: relative; }
+        h2.section-title::after { content: ''; width: 60px; height: 4px; background: var(--primary); display: block; margin: 10px auto; }
 
-    nav ul li {
-      display: inline;
-    }
+        /* Schedule Grid */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);            
+            gap: 20px;
+            margin-top: 30px;
+        }
 
-    nav ul li a {
-      color: white;
-      text-decoration: none;
-      font-size: 20px;
-      padding: 5px 10px;
-      transition: background-color 0.3s;
-    }
+        .stage {
+            background: #fdfdfd;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
 
-    nav ul li a:hover {
-      background-color: maroon;
-      border-radius: 5px;
-    }
+        .stage:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .stage h3 { color: var(--primary); margin-bottom: 5px; }
 
-    .schedule-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 20px;
-      background-color: white;
-      color: #FF0000;
-      margin: 20px;
-      border-radius: 10px;
-      margin-top: 200px; /* Added margin to create space between sections */
-    }
+        /* Contact Form Modern */
+        .contact-form { max-width: 700px; margin: 0 auto; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+        
+        button.btn-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        button.btn-send:hover { background: #b00000; transform: scale(1.02); }
 
-    .schedule-content {
-      flex: 1;
-      margin-right: 20px;
-    }
+        footer { background: var(--dark); color: var(--white); padding: 40px 5%; text-align: center; }
+        footer .address { opacity: 0.7; font-size: 0.9rem; margin-bottom: 20px; }
 
-    .schedule-container h1 {
-      text-align: center;
-      font-weight: bold;
-      color: black;
-    }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Idealnya tambahkan hamburger menu nanti */
 
-    .schedule-container .stage {
-      margin-bottom: 20px;
-    }
-
-    .schedule-container .stage h3 {
-      margin-bottom: 5px;
-      color:black;
-    }
-
-    .schedule-container .stage p {
-      margin: 0;
-      color: black;
-    }
-
-    .schedule-image {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      margin-top: 100px;
-    }
-
-    .schedule-image img {
-      width: 100%; /* Set the image width to 100% of its container */
-      max-height: 400px; /* Set the maximum height of the image */
-      object-fit: cover; /* Ensure the image covers its entire container */
-      border-radius: 10px;
-    }
-
-    .about-container {
-      padding: 20px;
-      background-color: white;
-      color: #FF0000;
-      margin: 20px;
-      border-radius: 10px;
-      margin-top: 200px; /* Added margin to create space between sections */
-    }
-
-    .about-container h1 {
-      text-align: center;
-      color: black;
-    }
-
-    .about-container p, .about-container ul {
-      text-align: justify;
-      line-height: 1.6;
-      color: black;
-    }
-
-    .about-container ul {
-      padding-left: 20px;
-    }
-
-    .about-container ul li {
-      margin-bottom: 10px;
-    }
-
-    .contact-container {
-      background-color: white;
-      color: #FF0000;
-      padding: 20px;
-      margin: 20px;
-      border-radius: 10px;
-      margin-top: 200px;
-    }
-
-    .contact-container h1 {
-      text-align: center;
-      color: black;
-    }
-
-    .contact-form {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      font-size: 20px;
-      color: black;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: calc(100% - 20px);
-      padding: 10px;
-      font-size: 16px;
-      border: 1px solid #CCCCCC;
-      border-radius: 5px;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    .form-group button {
-      background-color: green;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-
-    .form-group button:hover {
-      background-color: khaki;
-    }
-    
-    footer {
-  background-color: #111;
-  padding: 20px;
-  text-align: center;
-  
-  bottom: 0;
-  width: 100%;
-}
-
-.address {
-  font-size: 14px;
-  color: #fff;
-  margin-bottom: 10px;
-}
-
-.copyright {
-  margin-top: 10px;
-  font-size: 14px;
-  color: white;
-}
-
-  </style>
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <nav>
-    <a href="#" class="logos">PASKANIDA</a>
-    <div class="nav-container">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#jadwal">Jadwal</a></li>
-        <li><a href="#about">About My</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
 
-  <div class="container">
-    <img src="logo tonti.png" alt="Logo" class="logo">
-    <div>
-      <h1 class="header-text">Halo Siswa Siswi Terbaik Skanida</h1>
-      <p class="slogan">Siap berbakti dan terus mengejar cita-cita. Kami Paskibra siap menorehkan jejak di masa depan.</p>
-      <p class="slogan">Mental Baja Hati Sutra</p>
-    </div>
-  </div>
+    <nav>
+        <a href="#" class="logos">PASKANIDA</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#jadwal">Jadwal</a></li>
+            <li><a href="#about">Sejarah</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
 
-  <h1 style="text-align: center; font-size: 140px; color: white; margin-top: 10px;">PASKANIDA TONTI</h1>
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <img src="logo tonti.png" alt="Logo" style="width: 150px; margin-bottom: 20px;">
+            <h1>Halo Siswa Siswi<br>Terbaik Skanida</h1>
+            <p>Siap berbakti dan terus mengejar cita-cita. Mental Baja Hati Sutra.</p>
+        </div>
+    </header>
 
-  <div id="jadwal" class="schedule-container">
-    <div class="schedule-content">
-      <h1>Jadwal Seleksi Paskanida</h1>
-      <div class="stage">
-      <h3>Tahap 1: PBB (Peraturan Baris Berbaris)</h3>
-      <p>Deskripsi: Penilaian kemampuan baris-berbaris.</p>
-      <p>Tanggal: 28 Agustus 2024</p>
-    </div>
-    <div class="stage">
-      <h3>Tahap 2: Wawancara</h3>
-      <p>Deskripsi: Penilaian melalui wawancara personal.</p>
-      <p>Tanggal: 31 Agustus 2024</p>
-    </div>
-    <div class="stage">
-      <h3>Tahap 3: Kesemaptaan</h3>
-      <p>Deskripsi: Penilaian kesehatan dan kebugaran fisik.</p>
-      <p>Tanggal: 4 September 2024</p>
-    </div>
-    <div class="stage">
-      <h3>Tahap 4: Pantaukhir</h3>
-      <p>Deskripsi: Penilaian akhir dan penentuan kelulusan.</p>
-      <p>Tanggal: 7 September 2024</p>
-    </div>
-  </div>
-  <div class="schedule-image">
-      <img src="hormat.png" alt="Paskibra">
-    </div>
-  </div>
+    <section id="jadwal">
+        <div class="card">
+            <h2 class="section-title">Jadwal Seleksi</h2>
+            <div class="schedule-grid">
+                <div class="stage">
+                    <h3>Tahap 1: PBB</h3>
+                    <p>Penilaian kemampuan baris-berbaris.</p>
+                    <small>28 Agustus 2024</small>
+                </div>
+                <div class="stage">
+                    <h3>Tahap 2: Wawancara</h3>
+                    <p>Penilaian melalui wawancara personal.</p>
+                    <small>31 Agustus 2024</small>
+                </div>
+                <div class="stage">
+                    <h3>Tahap 3: Kesemaptaan</h3>
+                    <p>Penilaian kesehatan & fisik.</p>
+                    <small>4 September 2024</small>
+                </div>
+                <div class="stage">
+                    <h3>Tahap 4: Pantaukhir</h3>
+                    <p>Penilaian akhir kelulusan.</p>
+                    <small>7 September 2024</small>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <div id="about" class="about-container">
-    <h1>Sejarah Paskanida</h1>
-    <p>
-    Paskanida tonti berawal dari kegiatan kepramukaan yang bernama Pasopati. 
-    Terbentuknya berawal dari lomba TUB-BB yang pertama kali diikuti SMKN 2 MAGELANG 
-    yang di percayakan kepada Bapak Bambang Budi Darmoko dan Bapak Agus Supriyanto.
-    Dari kegiatan ini para Pasopati di jadikan pasukan khusus yang di sebut Tonti (pleton inti).
-    Semenjak itu Tonti selalu menjadi petugas upacara di saat hari hari besar nasional.
-    Meskipun sudah sering menjadi petugas upacara namun tonti belum di akui sekolah.
-    Meskipun demikian,pada tahun 2010 Tonti mengadakan LDK yang pertama. Dan semenjak saat 
-    itu Paskanida Tonti resmi diakui bagian kegiatan siswa dengan pembina pertama Bapak Bambang 
-    Budi Darmoko. Dan seiring berjalannya waktu Paskanida mulai berprestasi dan mendapatkan kejuaraan.</p>
-    <p>2 kali meraih Peringkat Ke-3 Tingkat Kota Magelang</p>
-    <p>Juara 1 Pasukan Penurunan Bendera Terbaik</p>
-    <p>Juara 1 Dirigen Terbaik</p>
-    <p>Juara 1 Peraih Tingkat Kerapian Terbaik </p>
-    <p>Juara Umum Harapan 1 Tingkat Kota Magelang</p>
-    <p>Juara Harapan 3 Kontingen Terbaik Tingkat Kota Magelang</p>
-    <p>Juara Harapan 1 Pengibar Bendera Terbaik</p>
-    <p>Juara 2 Putri PBB Yon Armed 3 </p>
-    <p>Juara Perintis 1 Nagara Competition Tingkat Pulau Jawa</p>
-    <p>Dan seiring berjalannya waktu, mulai ada pergantian pembina pada tahun 2014 oleh Ibu Sri Haryaningsih 
+    <section id="about" style="background: #eee;">
+        <div class="card">
+            <h2 class="section-title">Sejarah Paskanida</h2>
+            <p style="margin-bottom: 20px;">Paskanida tonti berawal dari kegiatan kepramukaan yang bernama Pasopati.
+            Terbentuknya berawal dari lomba TUB-BB yang pertama kali diikuti SMKN 2 MAGELANG
+            yang di percayakan kepada Bapak Bambang Budi Darmoko dan Bapak Agus Supriyanto.
+            Dari kegiatan ini para Pasopati di jadikan pasukan khusus yang di sebut Tonti (pleton inti).
+            Semenjak itu Tonti selalu menjadi petugas upacara di saat hari hari besar nasional.
+            Meskipun sudah sering menjadi petugas upacara namun tonti belum di akui sekolah.
+            Meskipun demikian,pada tahun 2010 Tonti mengadakan LDK yang pertama. Dan semenjak saat
+            itu Paskanida Tonti resmi diakui bagian kegiatan siswa dengan pembina pertama Bapak Bambang
+            Budi Darmoko. Dan seiring berjalannya waktu Paskanida mulai berprestasi dan mendapatkan kejuaraan.</p>
+
+            <div style="background: var(--primary); color: white; padding: 20px; border-radius: 10px;">
+                <h4 style="margin-bottom: 10px;">Prestasi Kami:</h4>
+                <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+                    <li>🏆 Juara 1 Dirigen Terbaik</li>
+                    <li>🏆 Juara 1 Kerapian Terbaik</li>
+                    <li>🏆 Juara 1 Pasukan Penurunan Bendera terbaik</li>
+                    <li>🏆 Juara 2 Putri PBB Yon Armed 3</li>
+                    <li>🏆 Juara 2 Putra PBB Yon Armed 3</li>
+                    <li>🏆 Peringkat Ke-3 Tingkat Kota Magelang</li>
+                    <li>🏆 Juara Umum Harapan 1 Kota Magelang</li>
+                    <li>🏆 Juara Harapan 1 Pengibar Bendera Terbaik</li>
+                    <li>🏆 Juara Harapan 3 Kontingen Terbaik Tingkat Kota Magelang</li>
+                    <li>🏆 Juara Perintis 1 Nagara Competition Tingkat Pulau Jawa</li>
+                </ul>
+            </div>
+            <br>
+
+            <p>Dan seiring berjalannya waktu, mulai ada pergantian pembina pada tahun 2014 oleh Ibu Sri Haryaningsih
     dan pada tahun 2023 ada pergantian pembina oleh Ibu Ining Pujihastuti hingga sekarang.</p>
-  </div>
-  <div>
-      <div id="contact" class="contact-container">
-        <h1>Contact Us</h1>
-        <form class="contact-form" action="submit_contact_form.php" method="POST">
-          <div class="form-group">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-          </div>
-          <div class="form-group">
-            <button type="submit">Send Message</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-  
-  <footer>
-  <div class="address">
-    ALAMAT<br>
-    Jl. Jendral Ahmad Yani 135 A, Kramat Selatan, Magelang Utara, 56115 Magelang, Jawa Tengah, (0293) 362577
-  </div>
-  <div class="copyright">
-    © 2024 Paskanida Tonti 
-  </div>
-</footer>
+        </div>
+    </section>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const status = urlParams.get('status');
-    if (status === 'success') {
-      alert('Thank you for contacting us. We will get back to you soon.');
-    }
-  });
-</script>
+    <section id="contact">
+        <div class="card contact-form">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <form action="submit_contact_form.php" method="POST">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="name" placeholder="Masukkan nama anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="email@contoh.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Pesan</label>
+                    <textarea name="message" rows="4" placeholder="Tulis pesan anda..."></textarea>
+                </div>
+                <button type="submit" class="btn-send">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
 
+    <footer>
+        <div class="address">
+            Jl. Jendral Ahmad Yani 135 A, Kramat Selatan, Magelang Utara<br>
+            Jawa Tengah, (0293) 362577
+        </div>
+        <div class="copyright">
+            &copy; 2024 <strong>Paskanida Tonti</strong>. Crafted with Pride.
+        </div>
+    </footer>
 
 </body>
 </html>
